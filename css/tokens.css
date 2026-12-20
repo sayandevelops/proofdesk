@@ -1,0 +1,71 @@
+/* ============================================================
+   NoResume Design Tokens — Clean Light-Only Editorial Theme
+   Pure CSS Custom Properties
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --container-max: 1180px;
+  --topbar-h: 68px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 150ms var(--ease);
+  --transition-med: 260ms var(--ease);
+
+  /* Crisp Light Surfaces */
+  --bg: #f6f7f9;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fafbfc;
+  --bg-input: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.9);
+
+  /* Subtle Hairline Borders */
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Rich Readable Typography */
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Emerald Accent */
+  --accent: #059669;
+  --accent-strong: #047857;
+  --accent-soft: #ecfdf5;
+  --accent-text: #047857;
+
+  /* Semantic Status Colors */
+  --info: #0284c7;
+  --info-soft: #f0f9ff;
+
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+
+  --danger: #e11d48;
+  --danger-soft: #fff1f2;
+
+  --violet: #7c3aed;
+  --violet-soft: #f5f3ff;
+
+  /* Soft Airy Shadows */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+
+  /* SVG Radar Chart */
+  --radar-grid: #cbd5e1;
+  --radar-role-fill: rgba(2, 132, 199, 0.14);
+  --radar-role-stroke: #0284c7;
+  --radar-user-fill: rgba(5, 150, 105, 0.22);
+  --radar-user-stroke: #059669;
+}
