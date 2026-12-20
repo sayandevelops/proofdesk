@@ -991,6 +991,151 @@ input[type="range"] {
   }
 }
 
+/* ================= SITE TRAILER POPUP ================= */
+.trailer-modal {
+  max-width: 680px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.trailer-top {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.trailer-stage {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  overflow: hidden;
+  background: var(--bg-input);
+}
+
+.trailer-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: trailerZoom 4.2s ease-out forwards;
+}
+
+@keyframes trailerZoom {
+  from {
+    opacity: 0.4;
+    transform: scale(1.06);
+  }
+  12% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.trailer-stage-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.35), transparent 55%);
+  pointer-events: none;
+}
+
+.trailer-stage-badges {
+  position: absolute;
+  inset: 14px 16px auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trailer-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-input);
+  overflow: hidden;
+}
+
+.trailer-progress-fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.trailer-body {
+  padding: 22px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: trailerTextIn 260ms var(--ease);
+}
+
+@keyframes trailerTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.trailer-title {
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.trailer-footer {
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--bg-card-hover);
+}
+
+.trailer-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trailer-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-pill);
+  border: 0;
+  padding: 0;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: width var(--transition-fast), background var(--transition-fast);
+}
+
+.trailer-dot.is-active {
+  width: 24px;
+  background: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .trailer-stage {
+    height: 195px;
+  }
+  .trailer-body {
+    padding: 18px 18px 14px;
+  }
+  .trailer-footer {
+    padding: 12px 16px 16px;
+  }
+}
+
 /* ================= ABOUT PAGE ================= */
 .about-hero {
   background: var(--bg-card);

@@ -752,6 +752,7 @@
             </p>
             <div class="row-wrap" style="padding-top:4px;">
               <button type="button" class="btn btn-primary" data-nav="arena">Explore Role Arena →</button>
+              <button type="button" class="btn btn-secondary" data-action="open-trailer">▶ Watch Trailer</button>
               <button type="button" class="btn btn-secondary" data-mode="recruiter">Try Recruiter Mode</button>
             </div>
           </div>

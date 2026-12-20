@@ -401,12 +401,13 @@
     });
 
     // Backdrop clicks close modals
-    ["challenge-modal", "detail-modal", "settings-modal"].forEach(id => {
+    ["challenge-modal", "detail-modal", "settings-modal", "trailer-modal"].forEach(id => {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener("click", e => {
           if (e.target === el) {
             if (id === "challenge-modal") global.NoResumeChallenges.close();
+            else if (id === "trailer-modal") global.NoResumeTrailer.close();
             else el.hidden = true;
           }
         });
@@ -464,6 +465,7 @@
 
       if (e.key === "Escape") {
         global.NoResumeChallenges.close();
+        global.NoResumeTrailer?.close();
         document.getElementById("detail-modal").hidden = true;
         document.getElementById("settings-modal").hidden = true;
         return;
@@ -473,7 +475,8 @@
       const modalOpen =
         !document.getElementById("challenge-modal").hidden ||
         !document.getElementById("detail-modal").hidden ||
-        !document.getElementById("settings-modal").hidden;
+        !document.getElementById("settings-modal").hidden ||
+        !document.getElementById("trailer-modal").hidden;
       if (ui.view !== "arena" || modalOpen) return;
 
       const state = global.NoResumeStore.getState();
@@ -570,6 +573,11 @@
       return;
     }
 
+    if (action === "open-trailer") {
+      global.NoResumeTrailer?.open();
+      return;
+    }
+
     if (action === "delete-job") {
       global.NoResumeStore.deleteJob(jobId);
       toast("Role removed locally.");
@@ -582,6 +590,8 @@
     ui.view = state.mode === "recruiter" ? "pipeline" : "arena";
     bindGlobalEvents();
     renderView();
+    // Show full-site trailer popup on every entry & page refresh
+    global.NoResumeTrailer?.open();
   }
 
   global.NoResumeApp = {
